@@ -2,183 +2,246 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depo Durumu</title>
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bor Geri Dönüşüm · Sakarya Depo</title>
+<meta name="theme-color" content="#07110d">
+<meta name="description" content="Bor Geri Dönüşüm Sakarya deposunun anlık doluluk durumu">
 <style>
 :root{
---bg:#0f172a; --card:#111c33; --line:#22304d; --text:#e8eefc; --muted:#8fa0c2;
---ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --oil1:#f5b942; --oil2:#c9831a;
+--bg:#07110d;--bg2:#0b1a14;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.08);
+--text:#eaf6ef;--muted:#8fb3a1;--green:#2ee59d;--green2:#16a36a;--amber:#ffb547;--red:#ff5d5d;
+--oilA:#ffcf5a;--oilB:#e08a12;--oilC:#9a5308;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-.wrap{max-width:960px;margin:0 auto;padding:24px 18px 40px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
-.upd{font-size:13px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:300px 1fr;gap:18px}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.tankcard{display:flex;flex-direction:column;align-items:center}
-.tank{position:relative;width:200px;height:320px;border:4px solid #3a4b70;border-radius:28px 28px 22px 22px;overflow:hidden;background:#0b1326}
-.fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,var(--oil1),var(--oil2));transition:height 1.2s ease}
-.wave{position:absolute;left:-50%;width:200%;height:24px;top:-12px;background:radial-gradient(ellipse at center,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 60%);animation:wave 4s linear infinite}
-@keyframes wave{from{transform:translateX(0)}to{transform:translateX(25%)}}
-.marks{position:absolute;inset:0;pointer-events:none}
-.marks div{position:absolute;left:0;width:22px;white-space:nowrap;border-top:2px solid rgba(255,255,255,.25);font-size:11px;color:rgba(255,255,255,.55)}
-.marks span{position:absolute;left:26px;top:-7px}
-.pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-.cap{margin-top:12px;color:var(--muted);font-size:14px}
-.big{font-size:46px;font-weight:800;line-height:1.05}
-.big small{font-size:20px;color:var(--muted);font-weight:600}
-.lbl{color:var(--muted);font-size:14px;margin-bottom:6px}
-.bar{height:14px;border-radius:8px;background:#0b1326;border:1px solid var(--line);overflow:hidden;margin:14px 0 6px}
-.bar>div{height:100%;width:0;transition:width 1.2s ease}
-.status{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-@media (max-width:520px){.stats{grid-template-columns:1fr}}
-.stat{background:#0b1326;border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat b{display:block;font-size:20px;margin-top:4px}
-.chart{margin-top:18px}
-svg{width:100%;height:180px;display:block}
-.err{color:#fca5a5;font-size:14px;margin-top:10px;display:none}
-footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(1200px 600px at 10% -10%,rgba(46,229,157,.16),transparent 60%),
+radial-gradient(900px 500px at 110% 10%,rgba(255,181,71,.12),transparent 60%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:44px 44px;mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 75%)}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;animation:rise .7s ease both}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+background:linear-gradient(145deg,var(--green),var(--green2));box-shadow:0 8px 24px rgba(46,229,157,.35)}
+.logo svg{width:28px;height:28px;animation:spin 14s linear infinite}
+.bname{font-weight:900;letter-spacing:.06em;font-size:17px;line-height:1.1}
+.bsub{color:var(--muted);font-size:12.5px;margin-top:3px;letter-spacing:.02em}
+.live{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,229,157,.7);animation:pulse 1.8s infinite}
+.dot.off{background:var(--red);animation:none}
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:rise .8s ease both}
+.card:nth-child(2){animation-delay:.12s}
+.title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
+/* tank */
+.tankbox{display:flex;flex-direction:column;align-items:center}
+.tank{width:100%;max-width:330px;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.w1{animation:wave 5s linear infinite}.w2{animation:wave 3.2s linear infinite reverse;opacity:.55}
+.lvl{transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+.bub{animation:bub linear infinite;opacity:0}
+.pctbig{font-weight:900;font-size:54px;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:6px}
+.pctsm{font-size:13px;fill:rgba(255,255,255,.8);letter-spacing:.12em;font-weight:700}
+.legend{display:flex;justify-content:space-between;width:100%;max-width:300px;margin-top:10px;color:var(--muted);font-size:12.5px}
+/* kpi */
+.kpi{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.kg{font-size:clamp(46px,9vw,74px);font-weight:900;line-height:.95;letter-spacing:-.02em;
+background:linear-gradient(180deg,#fff,#cfe9dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit{font-size:22px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;color:#05140d;transition:background .6s}
+.meter{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);overflow:hidden;margin:18px 0 8px}
+.meter>i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;transition:width 2s cubic-bezier(.2,.8,.2,1);
+background:linear-gradient(90deg,var(--green2),var(--green));background-size:200% 100%}
+.meter>i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.4s infinite}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media (max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{position:relative;padding:14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);overflow:hidden;animation:rise .7s ease both}
+.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}
+.stat .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px}
+.stat .ic svg{width:17px;height:17px}
+.stat .l{color:var(--muted);font-size:12.5px}
+.stat .v{font-weight:800;font-size:18px;margin-top:3px}
+.ring{position:absolute;right:10px;top:10px;width:44px;height:44px}
+.ring circle{fill:none;stroke-width:5}
+/* chart */
+.chartcard{margin-top:22px}
+.chart{position:relative;width:100%;height:200px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.cline{fill:none;stroke:url(#lg);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:6px}
+.tip{position:absolute;pointer-events:none;transform:translate(-50%,-120%);background:#0f241b;border:1px solid var(--line);padding:6px 9px;border-radius:10px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s}
+/* moves */
+.moves{margin-top:18px}
+.mv{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);animation:rise .6s ease both}
+.mv:first-of-type{border-top:0}
+.mv .d{color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;padding:5px 10px;border-radius:999px;margin:2px 6px 2px 0}
+.in{background:rgba(46,229,157,.12);color:var(--green)}
+.out{background:rgba(255,181,71,.13);color:var(--amber)}
+.mv .s{font-weight:800;font-size:14px;white-space:nowrap}
+.err{display:none;margin-top:12px;color:#ffb4b4;font-size:13.5px}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+/* animations */
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes bub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-230px) scale(1.1);opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,229,157,.7)}70%{box-shadow:0 0 0 10px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+.wrap{padding-left:12px;padding-right:12px}
+.card{padding:16px;border-radius:18px}
+.bname{font-size:15px}.live span.t{display:none}
+.tank{max-width:250px}
+.mv{grid-template-columns:70px 1fr}.mv .s{grid-column:2}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>Depo Durumu</h1>
-<div class="upd" id="upd">Yükleniyor…</div>
-</header>
-<div class="grid">
-<div class="card tankcard">
-<div class="tank" aria-label="Depo doluluk göstergesi">
-<div class="fill" id="fill"><div class="wave"></div></div>
-<div class="marks" id="marks"></div>
-<div class="pct" id="pct">–</div>
+<div class="top">
+<div class="brand">
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#05140d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7l1.2-2.1"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7.1 9.4 2.9 10.6"/><path d="m7.1 9.4 4.1-7.1a1.8 1.8 0 0 1 3.1 0l4.1 7.1"/><path d="m21.1 10.6-4.2-1.2-1.2 4.2"/></svg></div>
+<div><div class="bname">BOR GERİ DÖNÜŞÜM</div><div class="bsub">Sakarya Depo · Atık Yağ Stok Takibi</div></div>
 </div>
-<div class="cap">Kapasite: 80.000 kg (80 ton)</div>
+<div class="live"><i class="dot" id="dot"></i><span class="t" id="upd">Bağlanıyor…</span></div>
+</div>
+<div class="grid">
+<div class="card tankbox">
+<p class="title">Depo doluluğu</p>
+<svg class="tank" viewBox="0 0 268 340" aria-label="Depo doluluk göstergesi">
+<defs>
+<clipPath id="clip"><rect x="34" y="34" width="172" height="272" rx="26"/></clipPath>
+<linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--oilA)"/><stop offset=".55" stop-color="var(--oilB)"/><stop offset="1" stop-color="var(--oilC)"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".18" stop-color="#fff" stop-opacity=".02"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#53675e"/><stop offset=".5" stop-color="#9fb6aa"/><stop offset="1" stop-color="#405148"/></linearGradient>
+</defs>
+<rect x="60" y="10" width="120" height="18" rx="6" fill="url(#steel)"/>
+<rect x="26" y="26" width="188" height="288" rx="32" fill="#0a1712" stroke="url(#steel)" stroke-width="8"/>
+<g clip-path="url(#clip)">
+<g class="lvl" id="lvl" style="transform:translateY(272px)">
+<g class="w2"><path id="wp2" fill="url(#oil)"/></g>
+<g class="w1"><path id="wp1" fill="url(#oil)"/></g>
+<g id="bubbles"></g>
+</g>
+<rect x="34" y="34" width="172" height="272" fill="url(#glass)"/>
+</g>
+<g id="tk" font-size="10.5" fill="rgba(255,255,255,.55)" font-weight="700"></g>
+<rect x="44" y="314" width="22" height="18" rx="4" fill="url(#steel)"/><rect x="174" y="314" width="22" height="18" rx="4" fill="url(#steel)"/>
+<text class="pctbig" id="pct" x="120" y="176" text-anchor="middle">%0</text>
+<text class="pctsm" x="120" y="200" text-anchor="middle">DOLU</text>
+</svg>
+<div class="legend"><span>Boş</span><span>Kapasite 80 ton</span></div>
 </div>
 <div class="card">
-<div class="lbl">Depodaki mal</div>
-<div class="big"><span id="kg">–</span> <small>kg</small></div>
-<div class="bar"><div id="bar"></div></div>
-<div class="lbl"><span id="free">–</span> kg boş yer var</div>
-<span class="status" id="status">–</span>
+<p class="title">Depodaki atık yağ</p>
+<div class="kpi"><div class="kg" id="kg">0</div><div class="unit">kg</div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="ticks"><span>0</span><span>20 t</span><span>40 t</span><span>60 t</span><span>80 t</span></div>
+<span class="badge" id="badge">Yükleniyor</span>
 <div class="stats">
-<div class="stat"><span class="lbl">Toplam gelen</span><b id="in">–</b></div>
-<div class="stat"><span class="lbl">Toplam giden</span><b id="out">–</b></div>
-<div class="stat"><span class="lbl">Bir tır (25 ton) için</span><b id="tir">–</b></div>
+<div class="stat"><div class="ic" style="background:rgba(46,229,157,.14)"><svg viewBox="0 0 24 24" fill="none" stroke="#2ee59d" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div><div class="l">Toplam gelen</div><div class="v" id="in">–</div></div>
+<div class="stat"><div class="ic" style="background:rgba(255,181,71,.14)"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><div class="l">Toplam giden</div><div class="v" id="out">–</div></div>
+<div class="stat"><div class="ic" style="background:rgba(120,170,255,.14)"><svg viewBox="0 0 24 24" fill="none" stroke="#8fb6ff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 14h16"/></svg></div><div class="l">Boş kapasite</div><div class="v" id="free">–</div></div>
+<div class="stat"><svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" stroke="rgba(255,255,255,.08)"/><circle id="ringc" cx="22" cy="22" r="18" stroke="#2ee59d" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset 2s ease"/></svg>
+<div class="ic" style="background:rgba(255,255,255,.08)"><svg viewBox="0 0 24 24" fill="none" stroke="#eaf6ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></div><div class="l">Tır yükü (25 t)</div><div class="v" id="tir">–</div></div>
 </div>
-<div class="chart">
-<div class="lbl">Son 30 günde depodaki mal (kg)</div>
-<svg id="spark" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
-<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span id="d0"></span><span id="d1"></span></div>
+<div class="chartcard">
+<p class="title">Son 30 gün · Depodaki mal</p>
+<div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+<div class="axis"><span id="a0"></span><span style="color:#ffb547">- - - tır yükü (25 t)</span><span id="a1"></span></div>
 </div>
-<div class="err" id="err">Veri alınamadı. Birazdan tekrar denenecek.</div>
+<div class="err" id="err">Veriye şu an ulaşılamıyor, kısa süre içinde tekrar denenecek.</div>
 </div>
 </div>
-<footer>Veriler kantar fişlerinden otomatik gelir · Sayfa her dakika yenilenir</footer>
+<div class="card moves">
+<p class="title">Son hareketler</p>
+<div id="moves"></div>
+</div>
+<footer>Bor Geri Dönüşüm · Sakarya Deposu<br>Veriler kantar fişlerinden otomatik gelir, sayfa her dakika yenilenir.</footer>
 </div>
 <script>
-const SHEET = "1rb7CKNEbPuwT6Wqjx1wuxQqioRx5u8yusoixtj5CzAw";
-const CAPACITY = 80000;
-function url(sheet, range){
-return "https://docs.google.com/spreadsheets/d/" + SHEET + "/gviz/tq?tqx=out:csv&headers=0&sheet=" +
-encodeURIComponent(sheet) + "&range=" + range + "&_=" + Date.now();
-}
-function parseCSV(t){
-const rows=[]; let row=[], cur="", q=false;
-for(let i=0;i<t.length;i++){
-const c=t[i];
-if(q){ if(c=='"'){ if(t[i+1]=='"'){cur+='"';i++;} else q=false; } else cur+=c; }
-else if(c=='"') q=true;
-else if(c==','){ row.push(cur); cur=""; }
-else if(c=='\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
-else if(c!='\r') cur+=c;
-}
-if(cur!==""||row.length){ row.push(cur); rows.push(row); }
-return rows;
-}
-// "36.537 kg" -> 36537 ; "803.814,00 ₺" -> 803814
-function num(s){
-if(s==null) return NaN;
-s=String(s).replace(/[^\d,.\-]/g,"");
-if(s.includes(",")) s=s.replace(/\./g,"").replace(",",".");
-else s=s.replace(/\./g,"");
-return parseFloat(s);
-}
-const fmt = n => Math.round(n).toLocaleString("tr-TR");
-function draw(kg, inKg, outKg){
-const pct = Math.max(0, kg/CAPACITY*100);
-const shown = Math.min(pct,100);
-document.getElementById("fill").style.height = shown + "%";
-document.getElementById("pct").textContent = "%" + pct.toLocaleString("tr-TR",{maximumFractionDigits:0});
-document.getElementById("kg").textContent = fmt(kg);
-document.getElementById("free").textContent = fmt(Math.max(0, CAPACITY-kg));
-const bar=document.getElementById("bar"); bar.style.width = shown + "%";
-const st=document.getElementById("status");
-let color, text;
-if(pct>=90){color="var(--bad)";text="Depo dolmak üzere";}
-else if(pct>=60){color="var(--warn)";text="Depo dolmaya başladı";}
-else {color="var(--ok)";text="Depoda yer var";}
-bar.style.background=color; st.style.background=color; st.style.color="#0b1326"; st.textContent=text;
-document.getElementById("in").textContent = fmt(inKg) + " kg";
-document.getElementById("out").textContent = fmt(outKg) + " kg";
-const T=25000;
-document.getElementById("tir").textContent = kg>=T ? (Math.floor(kg/T)>1? Math.floor(kg/T)+" tır hazır" : "Tır yüklenebilir") : fmt(T-kg)+" kg eksik";
-}
-function spark(points){
-const svg=document.getElementById("spark");
-if(!points.length){ svg.innerHTML=""; return; }
-const W=600,H=180,P=8;
-const max=Math.max(CAPACITY*0.25, ...points.map(p=>p.v));
-const x=i=> P + i*(W-2*P)/Math.max(1,points.length-1);
-const y=v=> H-P - v/max*(H-2*P);
-let d=points.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.v).toFixed(1)).join(" ");
-const area=d+` L ${x(points.length-1)} ${H-P} L ${x(0)} ${H-P} Z`;
-const last=points[points.length-1];
-svg.innerHTML=`
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#f5b942" stop-opacity=".45"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></linearGradient></defs>
-<path d="${area}" fill="url(#g)"/>
-<path d="${d}" fill="none" stroke="#f5b942" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-`;
-document.getElementById("d0").textContent=points[0].d;
-document.getElementById("d1").textContent=last.d+" · "+fmt(last.v)+" kg";
-}
-async function load(){
-try{
-const [a,b] = await Promise.all([
-fetch(url("Özet","D14:D16")).then(r=>{if(!r.ok) throw 0; return r.text();}),
-fetch(url("Grafikler","A23:G142")).then(r=>r.ok?r.text():"").catch(()=>"")
-]);
-const r=parseCSV(a);
-const inKg=num(r[0][0]), outKg=num(r[1][0]), kg=num(r[2][0]);
-if(isNaN(kg)) throw 0;
-draw(kg,inKg,outKg);
-const pts=parseCSV(b).filter(x=>x[0] && x[6]!=="" && !isNaN(num(x[6])))
-.map(x=>({d:x[0].slice(0,5), v:num(x[6])})).slice(-30);
-spark(pts);
-document.getElementById("err").style.display="none";
-document.getElementById("upd").textContent="Son güncelleme: "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
-}catch(e){
-document.getElementById("err").style.display="block";
-document.getElementById("upd").textContent="Bağlantı bekleniyor…";
-}
-}
-(function marks(){
-const m=document.getElementById("marks");
-[20,40,60].forEach(t=>{
-const d=document.createElement("div");
-d.style.bottom=(t/80*100)+"%";
-d.innerHTML="<span>"+t+" t</span>";
-m.appendChild(d);
-});
-})();
-load();
-setInterval(load,60000);
+const SHEET="1rb7CKNEbPuwT6Wqjx1wuxQqioRx5u8yusoixtj5CzAw";
+const CAP=80000,TIR=25000;
+const TOP=34,H=272,W0=34,WW=172;
+const $=id=>document.getElementById(id);
+const url=(s,r)=>"https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(s)+"&range="+r+"&_="+Date.now();
+function csv(t){const R=[];let row=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}else if(ch=="\n"){row.push(c);R.push(row);row=[];c=""}else if(ch!="\r")c+=ch}
+if(c!==""||row.length){row.push(c);R.push(row)}return R}
+function num(s){if(s==null)return NaN;s=String(s).replace(/[^\d,.\-]/g,"");if(!s||s=="-")return NaN;
+if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/\./g,"");return parseFloat(s)}
+const fmt=n=>Math.round(n).toLocaleString("tr-TR");
+function count(el,to,suf){const from=el._v||0,t0=performance.now(),d=1600;el._v=to;
+(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e)+(suf||"");if(k<1)requestAnimationFrame(f)})(t0)}
+/* waves + bubbles */
+function wave(amp,len){let d="M0 "+amp;for(let x=0;x<=480;x+=4){d+=" L"+x+" "+(amp+Math.sin(x/len*Math.PI*2)*amp).toFixed(2)}return d+" L480 400 L0 400 Z"}
+$("wp1").setAttribute("d",wave(6,120));$("wp2").setAttribute("d",wave(8,80));
+$("wp1").setAttribute("transform","translate(0,-6)");$("wp2").setAttribute("transform","translate(0,-10)");
+(function(){const g=$("bubbles");for(let i=0;i<14;i++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+c.setAttribute("cx",W0+10+Math.random()*(WW-20));c.setAttribute("cy",H+10);c.setAttribute("r",(1.5+Math.random()*3).toFixed(1));
+c.setAttribute("fill","rgba(255,255,255,.55)");c.setAttribute("class","bub");c.style.animationDuration=(3+Math.random()*4).toFixed(1)+"s";c.style.animationDelay=(Math.random()*5).toFixed(1)+"s";g.appendChild(c)}})();
+(function(){const g=$("tk");[20,40,60].forEach(t=>{const y=TOP+H*(1-t/80);
+g.insertAdjacentHTML("beforeend",'<line x1="194" x2="206" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="218" x2="226" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.3)" stroke-width="2"/><text x="230" y="'+(y+4)+'">'+t+' t</text>')})})();
+function render(kg,inKg,outKg){
+const p=Math.max(0,kg/CAP),sp=Math.min(p,1);
+$("lvl").style.transform="translateY("+(TOP+H*(1-sp)-TOP)+"px)";
+const pe=$("pct");const from=pe._v||0,t0=performance.now();pe._v=p*100;
+(function f(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);pe.textContent="%"+Math.round(from+(p*100-from)*e);if(k<1)requestAnimationFrame(f)})(t0);
+count($("kg"),kg);count($("in"),inKg," kg");count($("out"),outKg," kg");count($("free"),Math.max(0,CAP-kg)," kg");
+$("meter").style.width=(sp*100)+"%";
+let col,txt;if(p>=.9){col="var(--red)";txt="⚠ Depo dolmak üzere"}else if(p>=.6){col="var(--amber)";txt="● Depo dolmaya başladı"}else{col="var(--green)";txt="✓ Depoda yer var"}
+$("badge").style.background=col;$("badge").textContent=txt;$("meter").style.background=p>=.6?"linear-gradient(90deg,#c97a10,"+(p>=.9?"#ff5d5d":"#ffb547")+")":"";
+const tr=Math.min(1,kg/TIR);$("ringc").style.strokeDashoffset=(113.1*(1-tr)).toFixed(1);$("ringc").style.stroke=kg>=TIR?"#2ee59d":"#ffb547";
+$("tir").textContent=kg>=TIR?(Math.floor(kg/TIR)>1?Math.floor(kg/TIR)+" tır hazır":"Yüklenebilir ✓"):fmt(TIR-kg)+" kg eksik"}
+/* chart */
+function chart(pts){const box=$("chart");box.querySelectorAll("svg").forEach(s=>s.remove());if(pts.length<2)return;
+const Wd=box.clientWidth||600,Ht=box.clientHeight||220,pl=6,pr=6,pt=14,pb=8;
+const mx=Math.max(TIR*1.6,...pts.map(p=>p.v))*1.05;
+const X=i=>pl+i*(Wd-pl-pr)/(pts.length-1),Y=v=>pt+(Ht-pt-pb)*(1-v/mx);
+let d="";pts.forEach((p,i)=>{d+=(i?" L":"M")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)});
+const area=d+" L"+X(pts.length-1)+" "+(Ht-pb)+" L"+X(0)+" "+(Ht-pb)+" Z";const ty=Y(TIR);
+const s='<svg viewBox="0 0 '+Wd+' '+Ht+'"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2ee59d"/><stop offset="1" stop-color="#ffcf5a"/></linearGradient>'+
+'<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee59d" stop-opacity=".28"/><stop offset="1" stop-color="#2ee59d" stop-opacity="0"/></linearGradient></defs>'+
+'<line x1="0" x2="'+Wd+'" y1="'+ty+'" y2="'+ty+'" stroke="rgba(255,181,71,.55)" stroke-dasharray="5 6"/>'+
+'<path d="'+area+'" fill="url(#ag)" opacity="0" style="transition:opacity 1.2s .9s" id="ar"/><path class="cline" id="cl" d="'+d+'"/>'+
+'<circle id="cd" r="5.5" fill="#ffcf5a" cx="'+X(pts.length-1)+'" cy="'+Y(pts[pts.length-1].v)+'" opacity="0" style="transition:opacity .4s 1.6s"/>'+
+'<line id="hv" y1="0" y2="'+Ht+'" stroke="rgba(255,255,255,.25)" opacity="0"/></svg>';
+box.insertAdjacentHTML("afterbegin",s);
+const cl=$("cl"),L=cl.getTotalLength();cl.style.strokeDasharray=L;cl.style.strokeDashoffset=L;cl.getBoundingClientRect();
+cl.style.transition="stroke-dashoffset 1.8s ease";cl.style.strokeDashoffset=0;$("ar").style.opacity=1;$("cd").style.opacity=1;
+$("a0").textContent=pts[0].d;$("a1").textContent=pts[pts.length-1].d;
+const tip=$("tip"),hv=$("hv");
+function mv(e){const r=box.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+const i=Math.max(0,Math.min(pts.length-1,Math.round((cx-pl)/(Wd-pl-pr)*(pts.length-1))));
+tip.style.left=X(i)+"px";tip.style.top=Y(pts[i].v)+"px";tip.style.opacity=1;tip.textContent=pts[i].d+" · "+fmt(pts[i].v)+" kg";
+hv.setAttribute("x1",X(i));hv.setAttribute("x2",X(i));hv.setAttribute("opacity",1)}
+box.onmousemove=mv;box.ontouchstart=mv;box.ontouchmove=mv;box.onmouseleave=()=>{tip.style.opacity=0;hv.setAttribute("opacity",0)}}
+function moves(rows){const el=$("moves");const r=rows.filter(x=>(num(x[4])>0)||(num(x[5])>0)).slice(-6).reverse();
+el.innerHTML=r.map((x,i)=>{const gi=num(x[4]),go=num(x[5]),st=num(x[6]);
+return '<div class="mv" style="animation-delay:'+(i*.07)+'s"><div class="d">'+x[0].slice(0,5)+" "+x[0].slice(-3)+'</div><div>'+
+(gi>0?'<span class="chip in">+'+fmt(gi)+' kg gelen</span>':"")+(go>0?'<span class="chip out">−'+fmt(go)+' kg tır</span>':"")+
+'</div><div class="s">'+fmt(st)+' kg depoda</div></div>'}).join("")||'<div class="mv"><div class="d">–</div></div>'}
+let last=[];
+async function load(){try{
+const [a,b]=await Promise.all([fetch(url("Özet","D14:D16")).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch(url("Grafikler","A23:G142")).then(r=>r.ok?r.text():"").catch(()=>"")]);
+const r=csv(a),inKg=num(r[0][0]),outKg=num(r[1][0]),kg=num(r[2][0]);if(isNaN(kg))throw 0;
+render(kg,inKg,outKg);
+const rows=csv(b).filter(x=>x[0]&&!isNaN(num(x[6])));
+last=rows.slice(-30).map(x=>({d:x[0].slice(0,5),v:num(x[6])}));chart(last);moves(rows);
+$("err").style.display="none";$("dot").classList.remove("off");
+$("upd").textContent="Canlı · "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})
+}catch(e){$("err").style.display="block";$("dot").classList.add("off");$("upd").textContent="Bağlantı bekleniyor"}}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>chart(last),200)});
+load();setInterval(load,60000);
 </script>
 </body>
 </html>
