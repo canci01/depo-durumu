@@ -126,7 +126,7 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;line-
 <rect x="60" y="10" width="120" height="18" rx="6" fill="url(#steel)"/>
 <rect x="26" y="26" width="188" height="288" rx="32" fill="#0a1712" stroke="url(#steel)" stroke-width="8"/>
 <g clip-path="url(#clip)">
-<g class="lvl" id="lvl" style="transform:translateY(272px)">
+<g class="lvl" id="lvl" style="transform:translateY(306px)">
 <g class="w2"><path id="wp2" fill="url(#oil)"/></g>
 <g class="w1"><path id="wp1" fill="url(#oil)"/></g>
 <g id="bubbles"></g>
@@ -193,7 +193,7 @@ c.setAttribute("fill","rgba(255,255,255,.55)");c.setAttribute("class","bub");c.s
 g.insertAdjacentHTML("beforeend",'<line x1="194" x2="206" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="218" x2="226" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.3)" stroke-width="2"/><text x="230" y="'+(y+4)+'">'+t+' t</text>')})})();
 function render(kg,inKg,outKg){
 const p=Math.max(0,kg/CAP),sp=Math.min(p,1);
-$("lvl").style.transform="translateY("+(TOP+H*(1-sp)-TOP)+"px)";
+$("lvl").style.transform="translateY("+(TOP+H*(1-sp))+"px)";
 const pe=$("pct");const from=pe._v||0,t0=performance.now();pe._v=p*100;
 (function f(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);pe.textContent="%"+Math.round(from+(p*100-from)*e);if(k<1)requestAnimationFrame(f)})(t0);
 count($("kg"),kg);count($("in"),inKg," kg");count($("out"),outKg," kg");count($("free"),Math.max(0,CAP-kg)," kg");
@@ -232,7 +232,9 @@ return '<div class="mv" style="animation-delay:'+(i*.07)+'s"><div class="d">'+x[
 '</div><div class="s">'+fmt(st)+' kg depoda</div></div>'}).join("")||'<div class="mv"><div class="d">–</div></div>'}
 let last=[];
 async function load(){try{
-const [a,b]=await Promise.all([fetch(url("Özet","D14:D16")).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch(url("Grafikler","A23:G142")).then(r=>r.ok?r.text():"").catch(()=>"")]);
+let a,b;
+try{const j=await fetch("/api/depo?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});a=j.ozet;b=j.grafik}
+catch(_){[a,b]=await Promise.all([fetch(url("Özet","D14:D16")).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch(url("Grafikler","A23:G142")).then(r=>r.ok?r.text():"").catch(()=>"")])}
 const r=csv(a),inKg=num(r[0][0]),outKg=num(r[1][0]),kg=num(r[2][0]);if(isNaN(kg))throw 0;
 render(kg,inKg,outKg);
 const rows=csv(b).filter(x=>x[0]&&!isNaN(num(x[6])));
